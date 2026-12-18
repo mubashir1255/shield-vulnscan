@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg[binary]
+weasyprint
+jinja2
+requests
+apscheduler
+alembic>=1.13,<2

@@ -1,0 +1,14 @@
+FROM node:22-alpine AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+ENV VITE_API_URL=/api
+RUN npm run build
+
+FROM caddy:2-alpine
+COPY --from=build /app/dist /srv
+COPY Caddyfile /etc/caddy/Caddyfile
+RUN apk add --no-cache apache2-utils
+COPY start-web.sh /usr/local/bin/start-web.sh
+CMD ["sh", "/usr/local/bin/start-web.sh"]
